@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shining Shuai</title>
+<meta name="claude:search" content="A personal engineering portfolio for an electrical engineering student focused on RF and aerospace. Visitors read an about section, browse a grid of project cards and open detail pages for an antenna, a quadcopter drone, a RISC-V processor, a microfluidic device and a rover. Clean aluminium-grey layout with orange accents, large type and project photos, like a minimal personal site or online resume.">
+<meta name="description" content="Shining Shuai: electrical engineering student at UC Irvine focused on RF and aerospace. Projects, coursework and contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#e9eaec,#141517);--card:light-dark(#fff,#1c1e21);--ink:light-dark(#0d0e10,#ededee);
+  --mute:light-dark(#5a5d63,#a2a5ab);--line:light-dark(#cfd1d5,#2d3034);--acc:#ff4f00;--acc-ink:light-dark(#c73d00,#ff7a3d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-weight:600;line-height:1.05;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:clamp(28px,3.4vw,40px)}
+h3{font-size:20px;line-height:1.25;letter-spacing:-.01em}
+p{margin:0 0 1em}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(40px,6vw,88px)}
+
+/* header */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:24px;min-height:64px}
+.brand{font-weight:600;text-decoration:none;font-size:18px;display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--acc)}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--mute);padding:10px 12px;border-radius:6px;font-size:15px}
+nav a:hover,nav a[aria-current]{color:var(--ink);background:var(--card)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center}
+.facts{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:12px 40px;margin:32px 0 0;padding:22px 0;border-block:1px solid var(--line);font-size:clamp(17px,1.6vw,19px)}
+.facts dt{color:var(--mute)}
+.facts dd{margin:0;font-weight:500}
+.lede{font-size:clamp(18px,1.8vw,21px);line-height:1.5;margin:22px 0 0;max-width:44ch;color:var(--mute)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:8px;text-decoration:none;font-weight:500;font-size:16px;border:1px solid var(--line);background:var(--card)}
+.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover{border-color:var(--ink)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.portrait{position:relative}
+.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;border-radius:10px}
+.portrait figcaption{position:absolute;left:14px;bottom:14px;background:var(--card);padding:6px 12px;border-radius:6px;font-size:14px;color:var(--mute)}
+
+/* projects */
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.head p{color:var(--mute);margin:0;max-width:46ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.card{display:flex;flex-direction:column;background:var(--card);border-radius:10px;overflow:hidden;text-decoration:none;border:1px solid var(--line);transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--mute)}
+.card .pic{aspect-ratio:16/10;background:#fff;overflow:hidden;border-bottom:1px solid var(--line)}
+.card .pic img,.card .pic svg{width:100%;height:100%;object-fit:cover}
+.card .txt{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ctx{font-size:14px;color:var(--acc-ink);font-weight:500}
+.card p{color:var(--mute);font-size:15px;margin:0;flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:6px 0 0}
+.chips li{font-size:13px;padding:4px 10px;border-radius:99px;background:var(--bg);color:var(--mute)}
+
+/* contact */
+footer{border-top:1px solid var(--line);padding-block:28px}
+footer .wrap{display:flex;gap:8px 32px;flex-wrap:wrap}
+footer a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center;font-size:17px}
+footer a:hover{color:var(--acc-ink)}
+
+/* project detail */
+.proj{display:none}
+body.detail .home{display:none}
+body.detail .proj:target,.proj.on{display:block}
+.back{display:inline-flex;align-items:center;gap:8px;color:var(--mute);text-decoration:none;font-size:15px;margin-bottom:28px;min-height:44px}
+.back:hover{color:var(--ink)}
+.proj h1{font-size:clamp(34px,5vw,56px);max-width:20ch}
+.proj .ctx{font-size:16px;margin-bottom:14px;display:block}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:36px 0}
+.figs div{background:var(--card);padding:18px 20px}
+.figs b{display:block;font-size:clamp(26px,3vw,34px);font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.figs span{color:var(--mute);font-size:14px}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:clamp(28px,5vw,64px)}
+.body .text{max-width:68ch}
+aside h3{font-size:15px;color:var(--mute);font-weight:500;margin-bottom:10px}
+aside .chips li{background:var(--card);font-size:14px;padding:6px 12px}
+aside .btn{margin-top:22px;width:100%;justify-content:center}
+.gallery{columns:2 320px;column-gap:16px;margin:clamp(36px,5vw,56px) 0 0}
+.gallery figure{margin:0 0 16px;break-inside:avoid;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.gallery img{width:100%;background:#fff}
+.gallery figcaption{padding:12px 16px;font-size:14px;color:var(--mute)}
+.pn{display:flex;justify-content:space-between;gap:16px;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);flex-wrap:wrap}
+.pn a{text-decoration:none;display:flex;flex-direction:column;min-height:44px}
+.pn a span{color:var(--mute);font-size:14px}
+.pn a:last-child{text-align:right;margin-left:auto}
+
+/* antenna frequency scale */
+.scale{margin:8px 0 36px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 22px 14px}
+.scale h3{font-size:15px;color:var(--mute);font-weight:500;margin-bottom:54px}
+.axis{position:relative;height:28px;border-top:2px solid var(--ink);margin-inline:8px}
+.axis .t{position:absolute;top:-2px;width:1px;height:8px;background:var(--ink)}
+.axis .t span{position:absolute;top:10px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--mute);white-space:nowrap}
+.mk{position:absolute;bottom:100%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-size:13px;white-space:nowrap}
+.mk::after{content:"";width:2px;height:22px;background:currentColor;margin-top:4px}
+.mk.m{color:var(--acc-ink);font-weight:600}
+.mk.s{color:var(--ink)}
+.mk.d{color:var(--mute)}
+.gap{position:absolute;top:-2px;height:2px;background:var(--acc)}
+
+/* resume */
+.cvhead{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.cv section{margin-top:clamp(36px,5vw,56px)}
+.cv h2{font-size:22px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
+.entry{display:grid;grid-template-columns:190px minmax(0,1fr);gap:6px 40px;padding:22px 0;border-bottom:1px solid var(--line)}
+.entry:last-child{border-bottom:0}
+.when{color:var(--mute);font-size:15px;line-height:1.5}
+.entry h3{font-size:19px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.entry h3 a{text-decoration:none;border-bottom:1px solid var(--line)}
+.entry h3 a:hover{border-color:var(--acc)}
+.role{color:var(--mute);margin:4px 0 0}
+.entry ul{margin:12px 0 0;padding-left:18px;max-width:78ch}
+.entry li{margin-bottom:6px}
+.entry li::marker{color:var(--acc)}
+.badge{font-size:13px;font-weight:500;color:#fff;background:var(--acc);padding:3px 10px;border-radius:99px;letter-spacing:0}
+.skills{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px 40px;margin:22px 0 0}
+.skills dt{color:var(--mute);padding-top:6px}
+.skills dd{margin:0}
+.skills .chips{margin:0}
+.skills .chips li{background:var(--card);font-size:14px;padding:6px 12px}
+
+@media(max-width:820px){
+  .hero,.body,.entry,.skills{grid-template-columns:minmax(0,1fr)}
+  .skills dt{padding-top:0}
+  .portrait{max-width:440px}
+  nav a{padding:10px 8px}
+}
+@media(max-width:420px){.brand span{display:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#"><i></i><span>Shining Shuai</span></a>
+    <nav aria-label="Main">
+      <a href="#" data-n="home">Home</a>
+      <a href="#projects" data-n="projects">Projects</a>
+      <a href="#resume" data-n="resume">Resume</a>
+      <a href="#contact" data-n="contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============ HOME ============ -->
+<div class="home">
+  <section class="band" id="about">
+    <div class="wrap hero">
+      <div>
+        <h1>Shining Shuai</h1>
+        <dl class="facts">
+          <dt>School</dt><dd>University of California, Irvine</dd>
+          <dt>Major</dt><dd>Electrical Engineering</dd>
+          <dt>Focus</dt><dd>RF, Antennas and Microwaves</dd>
+        </dl>
+        <p class="lede">A third-year electrical engineering student at UC Irvine with a passion for RF and aerospace.</p>
+        <div class="btns">
+          <a class="btn main" href="#projects">View projects</a>
+          <a class="btn" href="mailto:shinins@uci.edu">shinins@uci.edu</a>
+          <a class="btn" href="https://www.linkedin.com/in/sshuai/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+      </div>
+      <figure class="portrait" style="margin:0">
+        <img src="img/portrait.webp" alt="Shining Shuai holding a quadcopter drone" width="1280" height="1968">
+        <figcaption>MC3 Technologies, quadcopter build</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="projects" style="padding-top:0">
+    <div class="wrap">
+      <div class="head">
+        <h2>Projects</h2>
+        <p>RF design, embedded systems, digital logic and hands-on fabrication, from personal builds to internship and course work.</p>
+      </div>
+      <div class="grid">
+        <a class="card" href="#antenna">
+          <div class="pic"><img src="img/antenna-vna.webp" alt="Fabricated patch antenna connected to a NanoVNA" loading="lazy"></div>
+          <div class="txt">
+            <span class="ctx">Personal project</span>
+            <h3>2.4 GHz Microstrip Patch Antenna</h3>
+            <p>Simulated in HFSS, laid out in KiCad, fabricated and measured on a VNA.</p>
+            <ul class="chips"><li>Ansys HFSS</li><li>KiCad</li><li>NanoVNA</li></ul>
+          </div>
+        </a>
+        <a class="card" href="#drone">
+          <div class="pic"><img src="img/drone-top.webp" alt="Completed 10-inch quadcopter, top view" loading="lazy" style="object-position:50% 45%"></div>
+          <div class="txt">
+            <span class="ctx">Internship · MC3 Technologies</span>
+            <h3>10-inch Quadcopter Drone</h3>
+            <p>Modular, field-deployable drone platform for reconnaissance and payload operations.</p>
+            <ul class="chips"><li>SolidWorks</li><li>Betaflight</li><li>NDAA compliance</li></ul>
+          </div>
+        </a>
+        <a class="card" href="#lab-on-a-chip">
+          <div class="pic"><img src="img/lab-device.webp" alt="3D-printed enclosure housing the lab-on-a-chip electronics" loading="lazy"></div>
+          <div class="txt">
+            <span class="ctx">ENGR 7B · Team of 7</span>
+            <h3>Lab-on-a-Chip Microfluidic Device</h3>
+            <p>Fluorescence detection system that reads fluorescein concentration from 0 to 1000 ppm.</p>
+            <ul class="chips"><li>Arduino (C++)</li><li>Tinkercad</li><li>Soldering</li></ul>
+          </div>
+        </a>
+        <a class="card" href="#risc-v">
+          <div class="pic"><img src="img/riscv-diagram.webp" alt="Block diagram of the single-cycle RISC-V processor" loading="lazy" style="object-fit:contain;padding:10px"></div>
+          <div class="txt">
+            <span class="ctx">EECS 31L · Coursework</span>
+            <h3>Single-Cycle RISC-V Processor</h3>
+            <p>Complete 32-bit datapath in Verilog, verified with custom testbenches.</p>
+            <ul class="chips"><li>Verilog</li><li>Xilinx Vivado</li></ul>
+          </div>
+        </a>
+        <a class="card" href="#rover">
+          <div class="pic"><img src="img/rover-top.webp" alt="Top view of the rover CAD model with its wiring" loading="lazy" style="object-fit:contain"></div>
+          <div class="txt">
+            <span class="ctx">ENGR 7A · Team of 7</span>
+            <h3>Remote Control Rover</h3>
+            <p>Led electronics integration for a rover that completed a full obstacle course.</p>
+            <ul class="chips"><li>Soldering</li><li>Power delivery</li><li>SolidWorks</li></ul>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ PROJECT: ANTENNA ============ -->
+<article class="proj band" id="antenna">
+  <div class="wrap">
+    <a class="back" href="#projects">← All projects</a>
+    <span class="ctx">Personal project</span>
+    <h1>2.4 GHz Microstrip Patch Antenna</h1>
+    <div class="figs">
+      <div><b>−20.6 dB</b><span>Simulated return loss at 2.38 GHz</span></div>
+      <div><b>−25.7 dB</b><span>Measured return loss at 2.27 GHz</span></div>
+      <div><b>43.6 Ω</b><span>Measured input impedance</span></div>
+      <div><b>~9%</b><span>Higher FR-4 dielectric constant than modeled</span></div>
+    </div>
+    <div class="scale" aria-label="Resonant frequency: measured 2.27 GHz, simulated 2.38 GHz, a shift of about 110 MHz">
+      <h3>Resonance shifted about 110 MHz below simulation (design target 2.4 GHz)</h3>
+      <div class="axis" id="axis"></div>
+    </div>
+    <div class="body">
+      <div class="text">
+        <p>To learn RF design hands-on, I designed, fabricated and tested a 2.4 GHz inset-fed microstrip patch antenna from scratch. I started in Ansys HFSS, modeling the patch on FR-4 and iterating on the patch dimensions and inset feed depth until the antenna showed a simulated return loss of −20.6 dB at 2.38 GHz into a 50 Ω feed.</p>
+        <p>I then recreated the geometry in KiCad, drawing the patch and feed-line copper to the exact simulated dimensions, added an SMA edge-launch connector footprint, and sent the board to JLCPCB for fabrication. After soldering the connector, I characterized the antenna with a NanoVNA, measuring a return loss of −25.7 dB and an input impedance of 43.6 Ω at 2.27 GHz.</p>
+        <p>The measured resonance came in about 110 MHz below simulation. Digging into it, I traced the shift to the fabricated board's dielectric constant running roughly 9% above the value I had assumed in HFSS, which is within normal tolerance for FR-4.</p>
+        <p>The project took me through the full RF workflow, from electromagnetic simulation to PCB layout to bench measurement, and taught me how real materials diverge from simulation and how to close that gap.</p>
+      </div>
+      <aside>
+        <h3>Skills</h3>
+        <ul class="chips"><li>Ansys HFSS</li><li>PCB design (KiCad)</li><li>Vector network analyzer (NanoVNA)</li><li>Soldering</li></ul>
+      </aside>
+    </div>
+    <div class="gallery">
+      <figure><img src="img/antenna-hfss.webp" alt="HFSS model of the inset-fed patch on FR-4" loading="lazy"><figcaption>HFSS model, inset-fed patch on FR-4</figcaption></figure>
+      <figure><img src="img/antenna-s11.webp" alt="HFSS S-parameter plot with a −20.56 dB dip at 2.377 GHz" loading="lazy"><figcaption>Simulated S11, −20.6 dB at 2.38 GHz</figcaption></figure>
+      <figure><img src="img/antenna-kicad.webp" alt="KiCad layout of the patch, feed line and SMA connector" loading="lazy"><figcaption>KiCad layout with SMA edge-launch connector</figcaption></figure>
+      <figure><img src="img/antenna-vna.webp" alt="Fabricated antenna connected to a NanoVNA" loading="lazy"><figcaption>Bench measurement on the NanoVNA</figcaption></figure>
+    </div>
+    <div class="pn"><span></span><a href="#drone"><span>Next</span>10-inch Quadcopter Drone →</a></div>
+  </div>
+</article>
+
+<!-- ============ PROJECT: DRONE ============ -->
+<article class="proj band" id="drone">
+  <div class="wrap">
+    <a class="back" href="#projects">← All projects</a>
+    <span class="ctx">Internship · MC3 Technologies</span>
+    <h1>10-inch Quadcopter Drone</h1>
+    <div class="figs">
+      <div><b>10 in</b><span>Modular, field-deployable airframe</span></div>
+      <div><b>$400</b><span>Per-unit budget target</span></div>
+      <div><b>2</b><span>Flight controller configurations wired</span></div>
+    </div>
+    <div class="body">
+      <div class="text">
+        <p>As part of my internship at MC3 Technologies, I contributed to the development of a field-deployable, modular 10-inch quadcopter platform designed for autonomous reconnaissance and payload operations in support of Department of Defense objectives.</p>
+        <p>My work involved researching and compiling NDAA-compliant and non-compliant parts lists, creating CAD models in SolidWorks, producing wiring diagrams for both flight controller configurations, and documenting the full assembly process through structured assembly and swim lane charts.</p>
+        <p>The project required navigating real-world engineering constraints such as federal compliance regulations, a $400 budget target and field-repairability requirements.</p>
+      </div>
+      <aside>
+        <h3>Skills</h3>
+        <ul class="chips"><li>Soldering</li><li>Research</li><li>SolidWorks</li><li>Betaflight (C)</li></ul>
+        <a class="btn main" href="https://docs.google.com/document/d/1NG3ytUSkbPpG6tfjdei8OKBmaQcyaODnm9QLF0lnDHM/edit?usp=sharing" target="_blank" rel="noopener">Read the formal report ↗</a>
+      </aside>
+    </div>
+    <div class="gallery">
+      <figure><img src="img/drone-cad.webp" alt="SolidWorks drawing of the drone with a ten-item parts list" loading="lazy"><figcaption>SolidWorks assembly drawing and parts list</figcaption></figure>
+      <figure><img src="img/drone-build.webp" alt="Drone frame on a workbench during wiring, with soldering stations and a wiring diagram on a laptop" loading="lazy"><figcaption>Wiring the flight controller and ESC stack</figcaption></figure>
+      <figure><img src="img/drone-top.webp" alt="Completed 10-inch quadcopter on its carrying case, top view" loading="lazy"><figcaption>The completed 10-inch quadcopter</figcaption></figure>
+      <figure><img src="img/drone-talk.webp" alt="Shining Shuai presenting a CAD modeling slide to an audience" loading="lazy"><figcaption>Final presentation</figcaption></figure>
+    </div>
+    <div class="pn"><a href="#antenna"><span>Previous</span>← Microstrip Patch Antenna</a><a href="#lab-on-a-chip"><span>Next</span>Lab-on-a-Chip Device →</a></div>
+  </div>
+</article>
+
+<!-- ============ PROJECT: LAB ON A CHIP ============ -->
+<article class="proj band" id="lab-on-a-chip">
+  <div class="wrap">
+    <a class="back" href="#projects">← All projects</a>
+    <span class="ctx">ENGR 7B · Team of 7 · Electronics &amp; software lead</span>
+    <h1>Lab-on-a-Chip Microfluidic Device</h1>
+    <div class="figs">
+      <div><b>0–1000 ppm</b><span>Fluorescein concentrations tested</span></div>
+      <div><b>0–8</b><span>LED indicator scale</span></div>
+      <div><b>$350</b><span>Total project budget</span></div>
+    </div>
+    <div class="body">
+      <div class="text">
+        <p>As part of a seven-person team, I led the electronics and software development for a microfluidic lab-on-a-chip device designed to detect unknown fluorescein concentrations.</p>
+        <p>My core contribution was the detection system: an Arduino Uno–based circuit that uses a blue LED for optical excitation and an RGB sensor to capture the fluorescence response of solutions flowing through the PDMS chip.</p>
+        <p>I wrote the full Arduino C++ firmware, which reads green-channel values from the TCS34725 RGB sensor, applies a calibration offset, and maps the output to a 0–8 LED indicator scale that visually represents concentration. I also designed the wiring schematic connecting the sensor, LEDs and resistors to the Arduino across the breadboard.</p>
+        <p>The device was fabricated under a strict $350 budget and tested against fluorescein concentrations from 0 to 1000 ppm.</p>
+      </div>
+      <aside>
+        <h3>Skills</h3>
+        <ul class="chips"><li>Arduino (C++)</li><li>Tinkercad</li><li>Soldering</li></ul>
+        <a class="btn main" href="https://docs.google.com/document/d/125eekWe262-M74wKADKE6UpF6g47IUCV/edit?usp=sharing&amp;ouid=101480126856350703560&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">Read the formal report ↗</a>
+      </aside>
+    </div>
+    <div class="gallery">
+      <figure><img src="img/lab-circuit.webp" alt="Circuit schematic of the Arduino Uno, LEDs, resistors and switches" loading="lazy"><figcaption>Circuit schematic</figcaption></figure>
+      <figure><img src="img/lab-schematic.webp" alt="Tinkercad breadboard wiring for the Arduino, sensor and LEDs" loading="lazy"><figcaption>Breadboard wiring (Tinkercad)</figcaption></figure>
+      <figure><img src="img/lab-code.webp" alt="Arduino firmware reading the TCS34725 sensor and driving the LED scale" loading="lazy"><figcaption>Arduino firmware for the sensor and LED scale</figcaption></figure>
+      <figure><img src="img/lab-device.webp" alt="Enclosure housing the Arduino, sensor and chip" loading="lazy"><figcaption>Enclosure with detection electronics</figcaption></figure>
+    </div>
+    <div class="pn"><a href="#drone"><span>Previous</span>← 10-inch Quadcopter Drone</a><a href="#risc-v"><span>Next</span>Single-Cycle RISC-V Processor →</a></div>
+  </div>
+</article>
+
+<!-- ============ PROJECT: RISC-V ============ -->
+<article class="proj band" id="risc-v">
+  <div class="wrap">
+    <a class="back" href="#projects">← All projects</a>
+    <span class="ctx">EECS 31L · Coursework</span>
+    <h1>Single-Cycle RISC-V Processor</h1>
+    <div class="figs">
+      <div><b>32-bit</b><span>ALU and datapath</span></div>
+      <div><b>5</b><span>Stages: fetch, decode, execute, memory, write-back</span></div>
+      <div><b>Verilog</b><span>Built from the ground up in Vivado</span></div>
+    </div>
+    <div class="body">
+      <div class="text">
+        <p>I designed and implemented a fully functional single-cycle RISC-V processor in Verilog using Xilinx Vivado, covering every core stage: instruction fetch, decode, execute, memory access and write-back.</p>
+        <p>Built from the ground up, the design includes a 32-bit ALU, register file, instruction memory, immediate generator, control unit and ALU controller, all integrated into a complete datapath with correct signal timing across every module.</p>
+        <p>I verified functional correctness with custom Verilog testbenches that validate both individual components and full-processor behavior under a range of instruction sequences.</p>
+      </div>
+      <aside>
+        <h3>Skills</h3>
+        <ul class="chips"><li>Verilog</li><li>Xilinx Vivado</li></ul>
+      </aside>
+    </div>
+    <div class="gallery">
+      <figure><img src="img/riscv-code.webp" alt="Verilog source for the processor module" loading="lazy"><figcaption>Top-level processor module in Verilog</figcaption></figure>
+      <figure><img src="img/riscv-waveform.webp" alt="Vivado simulation waveforms showing clock, reset, result, opcode, funct and ALU control signals" loading="lazy"><figcaption>Testbench simulation waveforms in Vivado</figcaption></figure>
+      <figure><img src="img/riscv-diagram.webp" alt="Processor block diagram with controller, ALU controller and datapath" loading="lazy" style="padding:12px"><figcaption>Top-level block diagram</figcaption></figure>
+    </div>
+    <div class="pn"><a href="#lab-on-a-chip"><span>Previous</span>← Lab-on-a-Chip Device</a><a href="#rover"><span>Next</span>Remote Control Rover →</a></div>
+  </div>
+</article>
+
+<!-- ============ PROJECT: ROVER ============ -->
+<article class="proj band" id="rover">
+  <div class="wrap">
+    <a class="back" href="#projects">← All projects</a>
+    <span class="ctx">ENGR 7A · Team of 7 · Electronics lead</span>
+    <h1>Remote Control Rover</h1>
+    <div class="figs">
+      <div><b>4.24 ft/s</b><span>Top velocity</span></div>
+      <div><b>13.2 in</b><span>Turning radius</span></div>
+      <div><b>3.25</b><span>Mechanical advantage (52-tooth gear)</span></div>
+    </div>
+    <div class="body">
+      <div class="text">
+        <p>As part of a seven-person team, I led the electronics integration and fabrication for a remote-controlled rover built to traverse an obstacle course.</p>
+        <p>My primary contributions were on the electrical side: soldering the connections between the ESC, buck converter, servo and drive motor to build a working power-delivery system, and binding the transmitter and receiver for remote control. I also owned the overall wiring layout, regulating down to 5 V for the servo through the buck converter while keeping power routing clean across all components.</p>
+        <p>The rover used rear-wheel drive with a 52-tooth gear for a mechanical advantage of 3.25, reaching a top velocity of 4.24 ft/s with a 13.2-inch turning radius. After initial testing revealed clearance issues, the team iterated on the design and completed the full obstacle course.</p>
+      </div>
+      <aside>
+        <h3>Skills</h3>
+        <ul class="chips"><li>Soldering</li><li>Wiring</li><li>Power tools</li><li>Manufacturing</li><li>SolidWorks</li></ul>
+        <a class="btn main" href="https://docs.google.com/document/d/19_t3L3pdY41vqTBCoQbxIqg2dVAgM6L9/edit?usp=sharing&amp;ouid=106917268032191031018&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener">Read the formal report ↗</a>
+        <a class="btn" href="https://drive.google.com/file/d/1_novRZFDoV-iG2t1CkJt2u7-sbMVO6vw/view" target="_blank" rel="noopener">Watch the course run ↗</a>
+      </aside>
+    </div>
+    <div class="gallery">
+      <figure><img src="img/rover-top.webp" alt="Top view of the rover CAD model showing the receiver, ESC, servo, battery and drive motor wiring" loading="lazy"><figcaption>Top view with power and signal wiring</figcaption></figure>
+      <figure><img src="img/rover-cad.webp" alt="SolidWorks rover assembly drawing with a 23-item parts list" loading="lazy"><figcaption>SolidWorks assembly drawing and parts list</figcaption></figure>
+    </div>
+    <div class="pn"><a href="#risc-v"><span>Previous</span>← Single-Cycle RISC-V Processor</a><span></span></div>
+  </div>
+</article>
+
+<!-- ============ RESUME ============ -->
+<article class="proj band cv" id="resume">
+  <div class="wrap">
+    <div class="cvhead">
+      <h1>Resume</h1>
+      <a class="btn main" href="Shining_Shuai_Resume.pdf" target="_blank" rel="noopener">Open PDF ↗</a>
+    </div>
+
+    <section>
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="when">Sep 2024 – Jun 2028<br>Irvine, CA</div>
+        <div>
+          <h3>University of California, Irvine</h3>
+          <p class="role">B.S. Electrical Engineering · GPA 3.83 / 4.0</p>
+          <ul><li>Specialization in RF, Antennas and Microwaves</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      <div class="entry">
+        <div class="when">Summer 2027<br>El Segundo, CA</div>
+        <div>
+          <h3>The Aerospace Corporation <span class="badge">Incoming</span></h3>
+          <p class="role">RF Spectrum Engineering Intern</p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">Sep 2026 – Present<br>Irvine, CA</div>
+        <div>
+          <h3>UCI CubeSat Project</h3>
+          <p class="role">Communications Hardware Engineer</p>
+          <ul>
+            <li>Integrated the control system for the ground station's antenna rotator using an Arduino and open-source firmware, enabling computer-controlled pointing to within 3 degrees of the target position.</li>
+            <li>Built an automated satellite tracking system for the ground station using Gpredict (SGP4 pass prediction from CelesTrak TLEs) and Hamlib rotctld, commanding an Arduino-based K3NG controller over the GS-232B serial protocol to steer a Yaesu G-5500 az/el rotator.</li>
+            <li>Verifying the ground station helical antenna's 50-ohm impedance match at 433 MHz using a NanoVNA and calculating its half-power beamwidth to define rotator pointing tolerance.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">Jun 2025 – Aug 2025<br>Honolulu, HI</div>
+        <div>
+          <h3><a href="#drone">MC3 Technologies</a></h3>
+          <p class="role">Drone Engineer Intern</p>
+          <ul>
+            <li>Fully assembled and soldered a 10-inch quadcopter drone from a custom CAD model and component list.</li>
+            <li>Tuned motors and configured flight controls in Betaflight, achieving stable hover.</li>
+            <li>Investigated NDAA-compliant hardware requirements and delivered a validated parts list used for internal procurement.</li>
+            <li>Participated in daily scrum meetings to coordinate milestones and resolve integration issues.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      <div class="entry">
+        <div class="when">Aug 2026</div>
+        <div>
+          <h3><a href="#antenna">Microstrip Patch Antenna</a></h3>
+          <p class="role">Ansys HFSS · KiCad · Vector Network Analyzer</p>
+          <ul>
+            <li>Designed and simulated a 2.4 GHz microstrip patch antenna in Ansys HFSS, tuning patch dimensions and inset feed to achieve a simulated return loss (S11) of −20.6 dB at 2.38 GHz into a 50-ohm feed.</li>
+            <li>Translated the HFSS model into a KiCad PCB layout, manually drawing the patch and inset-feed copper geometry to simulated dimensions and integrating an SMA edge-launch connector footprint; released to JLCPCB for fabrication.</li>
+            <li>Characterized the fabricated antenna with a NanoVNA, measuring S11 of −25.7 dB and 43.6 ohms at 2.27 GHz resonance versus 2.38 GHz simulated.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">Jun 2025</div>
+        <div>
+          <h3><a href="#risc-v">RISC-V Processor</a></h3>
+          <p class="role">Verilog · Xilinx Vivado</p>
+          <ul>
+            <li>Designed a single-cycle RISC-V processor in Verilog using Xilinx Vivado, including full instruction fetch, decode, execute and write-back stages.</li>
+            <li>Implemented core digital logic blocks: a 32-bit ALU, register file, immediate generator, control logic and memory units.</li>
+            <li>Developed Verilog testbenches to validate correctness of individual modules and processor behavior.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">Mar 2025</div>
+        <div>
+          <h3><a href="#lab-on-a-chip">Lab-on-a-Chip: Microfluidic Device</a></h3>
+          <p class="role">C++ · Arduino</p>
+          <ul>
+            <li>Designed and fabricated a microfluidic lab-on-a-chip device to detect unknown fluorescein concentrations, meeting strict design (150–400 micrometer features) and budget ($350) constraints.</li>
+            <li>Fabricated the device in a cleanroom environment using PDMS casting on silicon wafers, laser-cut acrylic layers, and a custom 3D-printed enclosure designed to minimize ambient light interference and ensure sensor alignment.</li>
+            <li>Integrated LED-based optical excitation and RGB sensing with an Arduino Uno (C++), implementing calibration logic and signal processing to map sensor output to concentration levels.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Technical skills</h2>
+      <dl class="skills">
+        <dt>Developer tools</dt><dd><ul class="chips"><li>Ansys HFSS</li><li>Xilinx Vivado</li><li>Git</li><li>VS Code</li><li>KiCad</li></ul></dd>
+        <dt>Languages</dt><dd><ul class="chips"><li>C/C++</li><li>Python</li><li>Verilog</li></ul></dd>
+        <dt>Other</dt><dd><ul class="chips"><li>Soldering</li><li>Oscilloscopes</li><li>Multimeters</li><li>Function generators</li><li>Vector network analyzers (NanoVNA)</li></ul></dd>
+      </dl>
+    </section>
+  </div>
+</article>
+</main>
+
+<!-- ============ CONTACT ============ -->
+<footer id="contact">
+  <div class="wrap">
+    <a href="mailto:shinins@uci.edu">shinins@uci.edu</a>
+    <a href="https://www.linkedin.com/in/sshuai/" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </div>
+</footer>
+
+<script>
+{
+
+  // antenna frequency scale (GHz)
+  const axis = document.getElementById('axis');
+  const lo = 2.20, hi = 2.50, pos = f => ((f - lo) / (hi - lo) * 100).toFixed(2) + '%';
+  let h = '';
+  for (let f = 2.20; f <= 2.501; f += 0.05) h += `<div class="t" style="left:${pos(f)}"><span>${f.toFixed(2)}</span></div>`;
+  h += `<div class="gap" style="left:${pos(2.27)};width:calc(${pos(2.38)} - ${pos(2.27)})"></div>`;
+  h += `<div class="mk m" style="left:${pos(2.27)}">Measured 2.27</div>`;
+  h += `<div class="mk s" style="left:${pos(2.38)}">Simulated 2.38</div>`;
+  axis.innerHTML = h + '<span style="position:absolute;right:0;top:30px;font-size:13px;color:var(--mute)">GHz</span>';
+
+  // simple hash router: home (with #projects / #contact sections) and one view per project
+  const projects = [...document.querySelectorAll('.proj')].map(a => a.id);
+  const navs = document.querySelectorAll('nav a');
+  const route = () => {
+    const id = location.hash.slice(1);
+    const isProj = projects.includes(id);
+    document.body.classList.toggle('detail', isProj);
+    document.querySelectorAll('.proj').forEach(a => a.classList.toggle('on', a.id === id));
+    const cur = id === 'resume' ? 'resume' : isProj ? 'projects' : (id || 'home');
+    navs.forEach(a => a.toggleAttribute('aria-current', a.dataset.n === cur));
+    if (isProj || !id) window.scrollTo({ top: 0, behavior: 'instant' });
+    else document.getElementById(id)?.scrollIntoView();
+    const t = isProj ? document.querySelector('#' + id + ' h1').textContent + ' · ' : '';
+    document.title = t + 'Shining Shuai';
+  };
+  addEventListener('hashchange', route);
+  route();
+}
+</script>
+</body>
+</html>
